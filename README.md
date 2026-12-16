@@ -27,6 +27,11 @@ and register it in Gatus so it's monitored.
 | WAF in front of a private origin | `wordpress-with-waf` | PoC, not a standalone app - see its own README |
 | Zipline (drag-n-drop file share) | `zipline` | Working end-to-end, no open problems |
 | Shlink (URL shortener + QR codes) | `shlink` | Working end-to-end, two services (API + web UI) |
+| Umami (web analytics) | `umami` | Working end-to-end |
+| listmonk (newsletters) | `listmonk` | Working; media uploads stay on ephemeral disk (no S3) |
+| HedgeDoc (collaborative notes) | `hedgedoc` | Working end-to-end incl. S3 image uploads |
+| Docmost (wiki / docs) | `docmost` | Working; Postgres + Valkey + S3 |
+| Rallly (scheduling polls) | `rallly` | Working end-to-end; needs SMTP for login |
 
 Deployed URLs are specific to whichever Rock8Cloud org you deploy under -
 they won't carry over to a fork, so they're deliberately not listed here.
@@ -119,6 +124,32 @@ one branch (API + web UI, two Dockerfiles) - see that branch's
 workaround (a useful counterexample to the pattern every other branch
 hits) and a reminder that QR generation moved client-side as of
 Shlink 5.0, so the web UI isn't optional for this use case.
+
+### University demo batch — `umami`, `listmonk`, `hedgedoc`, `docmost`, `rallly`
+Quick demos for students / teachers / student organizations - each shows a
+useful result within ~5 minutes. All five use the pinned official image
+plus a thin wrapper that builds the DB URL from linked `DB_*` vars with TLS
+but no CA check, and derives the app secret from the linked DB password
+(HMAC-SHA256 per purpose), so no secret env vars are set by hand. Measured
+memory is well under 640 MiB (listmonk ~25, Umami ~110, HedgeDoc ~145,
+Docmost ~220, Rallly ~250-300 MiB).
+- **Node + Prisma apps (Umami, Rallly)**: node-postgres needs
+  `sslmode=no-verify`, but `prisma migrate deploy` doesn't know that value -
+  it gets `sslmode=require&sslaccept=accept_invalid_certs` via
+  `DIRECT_DATABASE_URL`. Don't merge the two URLs.
+- **First-run admin is claimable by the first visitor** (Umami default
+  `admin`/`umami`, listmonk setup form, Docmost `/setup`) - claim it
+  immediately after the first deploy.
+- **SMTP**: there is none on the platform. listmonk sending, Docmost invites
+  and Rallly login (and therefore poll creation - the self-hosted image
+  disables guest poll creation) need an external SMTP server.
+- **listmonk media uploads** stay on ephemeral disk: its S3 client
+  (simples3) is path-style only and Rock8Cloud object storage is
+  virtual-hosted-style.
+- **Rejected candidates**: Formbricks (4 GB RAM floor, SpiceDB/Hub/Cube
+  required), Typebot (builder login needs SMTP or OAuth), NocoDB (docs: 2 GB
+  RAM minimum + mandatory Redis), Outline (needs an external SSO provider -
+  Docmost instead).
 
 ## Where to look next
 
