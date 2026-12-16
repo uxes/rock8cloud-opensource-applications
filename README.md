@@ -32,6 +32,7 @@ and register it in Gatus so it's monitored.
 | HedgeDoc (collaborative notes) | `hedgedoc` | Working end-to-end incl. S3 image uploads |
 | Docmost (wiki / docs) | `docmost` | Working; Postgres + Valkey + S3 |
 | Rallly (scheduling polls) | `rallly` | Working end-to-end; needs SMTP for login |
+| Penpot (design & prototyping) | `penpot` | Working; multi-service (frontend, backend, exporter); admin-console not working |
 
 Deployed URLs are specific to whichever Rock8Cloud org you deploy under -
 they won't carry over to a fork, so they're deliberately not listed here.
