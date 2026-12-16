@@ -1,0 +1,16 @@
+# Penpot admin-console - official unmodified image, pinned exact
+# version. Listens on 3000 (confirmed from the official docker-
+# compose.yaml: PENPOT_ADMIN_CONSOLE_URI: http://penpot-admin-console:3000).
+#
+# No shell wrapper - this specific image has no shell at all (confirmed
+# via runtime logs: "exec ...: no such file or directory" persisted
+# across multiple different wrapper paths/shebangs, while the same
+# pattern worked fine on backend's image, which does have bash). Can't
+# prepend jdbc: to PENPOT_DATABASE_URI without a shell, so admin-console
+# is deprioritized for now (it's an ops/management UI, not required for
+# core design-tool functionality) - left undeployed/non-functional
+# until a shell-free fix is found. See PENPOT_FLAGS on the other
+# services - enable-admin-console is deliberately NOT set so frontend
+# doesn't depend on it.
+FROM penpotapp/admin-console:2.18
+EXPOSE 3000

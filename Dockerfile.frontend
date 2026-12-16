@@ -1,0 +1,5 @@
+# Penpot frontend (nginx) - official unmodified image, pinned exact
+# version. Listens on 8080 internally (confirmed from the official
+# docker-compose.yaml: "9001:8080" port mapping).
+FROM penpotapp/frontend:2.18
+EXPOSE 8080

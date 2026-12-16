@@ -1,0 +1,9 @@
+# Penpot MCP server (Model Context Protocol - lets AI tools like Claude
+# integrate with Penpot directly) - official unmodified image, pinned
+# exact version. Port NOT confirmed from source (no other service in
+# the official docker-compose.yaml references an internal URI to reach
+# it - it's only used by external MCP clients, not required for core
+# Penpot functionality). Defaulting to 3000; verify via runtime logs
+# and adjust containerPort if it logs a different bind port on boot.
+FROM penpotapp/mcp:2.18
+EXPOSE 3000

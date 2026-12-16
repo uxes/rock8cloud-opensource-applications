@@ -1,0 +1,8 @@
+# Penpot exporter - official unmodified image, pinned exact version.
+# Listens on 6061 (confirmed from source: exporter/src/app/config.cljs
+# default :http-server-port 6061).
+#
+# No custom entrypoint wrapper - same reasoning as Dockerfile.backend.
+# Uses Dragonfly's direct "URL" linkable key for PENPOT_REDIS_URI.
+FROM penpotapp/exporter:2.18
+EXPOSE 6061

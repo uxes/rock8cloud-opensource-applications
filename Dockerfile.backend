@@ -1,0 +1,22 @@
+# Penpot backend. Listens on 6060 (backend/src/app/http.clj).
+#
+# No wrapper entrypoint: PENPOT_DATABASE_URI is set as a manual env var
+# instead, as "postgresql://host:port/db?sslmode=require" with no
+# embedded credentials (auth comes from PENPOT_DATABASE_USERNAME /
+# PASSWORD). Don't link the Postgres service's "URL" key here - it's
+# libpq-style "postgres://" and embeds credentials, neither of which
+# JDBC accepts.
+#
+# PENPOT_OBJECTS_STORAGE_S3_ENDPOINT is also manual, set to
+# "https://<bucket>.storage.<platform-domain>" (the bucket-subdomain host),
+# not the linked S3 service's bare "S3_ENDPOINT" value. Penpot's S3
+# client always forces path-style addressing whenever any custom
+# endpoint is set (backend/src/app/storage/s3.clj - pathStyleAccessEnabled
+# and endpointOverride share one condition, can't decouple them), but
+# Garage's bare gateway host doesn't support path-style routing at all
+# - confirmed with curl, a real signed SDK call there 503s. The bucket
+# subdomain host does route (verified 403 on an unsigned probe, vs 503
+# on the bare host), and tolerates the redundant bucket segment
+# path-style adds on top without erroring.
+FROM penpotapp/backend:2.18
+EXPOSE 6060
